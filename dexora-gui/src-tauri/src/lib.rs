@@ -346,7 +346,7 @@ pub fn run() {
             set_recent_projects
         ])
         .build(tauri::generate_context!())
-        .expect("failed to build DexDec");
+        .expect("failed to build Dexora");
 
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     app.run(shutdown::ShutdownController::handle_run_event);

@@ -268,9 +268,9 @@ pub enum IntegrationError {
     Configuration { path: String, message: String },
     #[error("{program} failed: {message}")]
     Command { program: String, message: String },
-    #[error("{agent} did not write a valid DexDec MCP registration to {path}")]
+    #[error("{agent} did not write a valid Dexora MCP registration to {path}")]
     RegistrationRejected { agent: String, path: String },
-    #[error("unable to remove the {agent} DexDec MCP registration from {path}")]
+    #[error("unable to remove the {agent} Dexora MCP registration from {path}")]
     RemovalRejected { agent: String, path: String },
     #[error(transparent)]
     Json(#[from] serde_json::Error),
@@ -286,15 +286,15 @@ mod tests {
     #[test]
     fn launch_registration_requires_the_exact_command_and_arguments() {
         let launch = McpLaunchSpec::new(PathBuf::from(
-            "/Applications/DexDec.app/Contents/MacOS/DexDec",
+            "/Applications/Dexora.app/Contents/MacOS/Dexora",
         ));
 
         assert!(launch.matches(
-            "/Applications/DexDec.app/Contents/MacOS/DexDec",
+            "/Applications/Dexora.app/Contents/MacOS/Dexora",
             &["--mcp".to_string()]
         ));
         assert!(!launch.matches(
-            "/Applications/DexDec.app/Contents/MacOS/DexDec",
+            "/Applications/Dexora.app/Contents/MacOS/Dexora",
             &[
                 "--mcp".to_string(),
                 "--allow-root".to_string(),

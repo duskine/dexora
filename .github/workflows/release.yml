@@ -95,7 +95,7 @@ jobs:
         run: |
           version="$(node scripts/version.mjs sync --release "$RELEASE_TAG")"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "### DexDec $version" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Dexora $version" >> "$GITHUB_STEP_SUMMARY"
           cargo metadata --no-deps --format-version 1 >/dev/null
           node --test scripts/version.test.mjs
           node scripts/version.mjs check
@@ -119,7 +119,7 @@ jobs:
           mkdir -p dist
           cp target/release/bundle/deb/*.deb dist/
           cp target/release/bundle/appimage/*.AppImage dist/
-          bundle="DexDec-${VERSION}-cli-linux-x86_64"
+          bundle="Dexora-${VERSION}-cli-linux-x86_64"
           mkdir -p "dist/${bundle}"
           install -m 755 target/release/dexdec target/release/dexdec-mcp "dist/${bundle}/"
           install -m 644 LICENSE README.md "dist/${bundle}/"
@@ -133,7 +133,7 @@ jobs:
         run: |
           mkdir -p dist
           cp target/release/bundle/dmg/*.dmg dist/
-          bundle="DexDec-${VERSION}-cli-macos-arm64"
+          bundle="Dexora-${VERSION}-cli-macos-arm64"
           mkdir -p "dist/${bundle}"
           install -m 755 target/release/dexdec target/release/dexdec-mcp "dist/${bundle}/"
           install -m 644 LICENSE README.md "dist/${bundle}/"
@@ -148,7 +148,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item target/release/bundle/nsis/*.exe dist/
-          $bundle = "DexDec-$env:VERSION-cli-windows-x86_64"
+          $bundle = "Dexora-$env:VERSION-cli-windows-x86_64"
           New-Item -ItemType Directory -Force -Path "dist/$bundle" | Out-Null
           Copy-Item target/release/dexdec.exe "dist/$bundle/"
           Copy-Item target/release/dexdec-mcp.exe "dist/$bundle/"
@@ -200,6 +200,6 @@ jobs:
           else
             gh release create "$RELEASE_TAG" dist/* \
               --verify-tag \
-              --title "DexDec ${RELEASE_TAG#v}" \
+              --title "Dexora ${RELEASE_TAG#v}" \
               --generate-notes
           fi

@@ -174,7 +174,7 @@ impl DesktopMenu {
             true,
             &[&PredefinedMenuItem::about(
                 app,
-                Some("About DexDec"),
+                Some("About Dexora"),
                 Some(about),
             )?],
         )?;

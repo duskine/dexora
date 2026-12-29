@@ -40,7 +40,7 @@ jobs:
         run: |
           version="$(node scripts/version.mjs sync --channel commit)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "### DexDec $version" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Dexora $version" >> "$GITHUB_STEP_SUMMARY"
           cargo metadata --no-deps --format-version 1 >/dev/null
 
       - name: Verify version policy

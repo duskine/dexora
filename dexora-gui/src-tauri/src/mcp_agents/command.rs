@@ -190,7 +190,7 @@ mod tests {
     #[test]
     fn grok_registration_is_user_scoped_stdio() {
         let launch = McpLaunchSpec::new(PathBuf::from(
-            "/Applications/DexDec.app/Contents/MacOS/DexDec",
+            "/Applications/Dexora.app/Contents/MacOS/Dexora",
         ));
 
         assert_eq!(
@@ -206,7 +206,7 @@ mod tests {
                 "user",
                 "dexdec",
                 "--",
-                "/Applications/DexDec.app/Contents/MacOS/DexDec",
+                "/Applications/Dexora.app/Contents/MacOS/Dexora",
                 "--mcp",
             ])
         );

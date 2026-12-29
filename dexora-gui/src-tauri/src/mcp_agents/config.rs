@@ -246,7 +246,7 @@ mod tests {
 
     fn launch() -> McpLaunchSpec {
         McpLaunchSpec::new(PathBuf::from(
-            "/Applications/DexDec.app/Contents/MacOS/DexDec",
+            "/Applications/Dexora.app/Contents/MacOS/Dexora",
         ))
     }
 
@@ -257,7 +257,7 @@ mod tests {
         let probe = JsonConfigurationProbe::new(path.clone(), "mcpServers");
         fs::write(
             &path,
-            r#"{"mcpServers":{"dexdec":{"command":"/Applications/DexDec.app/Contents/MacOS/DexDec","args":["--mcp"]}}}"#,
+            r#"{"mcpServers":{"dexdec":{"command":"/Applications/Dexora.app/Contents/MacOS/Dexora","args":["--mcp"]}}}"#,
         )
         .expect("write config");
         assert_eq!(
@@ -267,7 +267,7 @@ mod tests {
 
         fs::write(
             &path,
-            r#"{"mcpServers":{"dexdec":{"command":"/old/DexDec","args":["--mcp"]}}}"#,
+            r#"{"mcpServers":{"dexdec":{"command":"/old/Dexora","args":["--mcp"]}}}"#,
         )
         .expect("write stale config");
         assert_eq!(
@@ -283,7 +283,7 @@ mod tests {
         fs::write(
             &path,
             r#"[mcp_servers.dexdec]
-command = "/Applications/DexDec.app/Contents/MacOS/DexDec"
+command = "/Applications/Dexora.app/Contents/MacOS/Dexora"
 args = ["--mcp"]
 "#,
         )
@@ -318,7 +318,7 @@ args = ["--mcp"]
         let json_path = directory.path("mcp.json");
         fs::write(
             &json_path,
-            r#"{"mcpServers":{"dexdec":{"command":"DexDec"},"other":{"command":"other"}},"setting":true}"#,
+            r#"{"mcpServers":{"dexdec":{"command":"Dexora"},"other":{"command":"other"}},"setting":true}"#,
         )
         .expect("write JSON config");
         JsonConfigurationProbe::new(json_path.clone(), "mcpServers")
@@ -337,7 +337,7 @@ args = ["--mcp"]
             r#"theme = "dark"
 
 [mcp_servers.dexdec]
-command = "DexDec"
+command = "Dexora"
 
 [mcp_servers.other]
 command = "other"

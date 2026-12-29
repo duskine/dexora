@@ -170,7 +170,7 @@ pub struct ProjectRenameDto {
 
 #[derive(Debug, thiserror::Error)]
 pub enum DexDbError {
-    #[error("not a DexDec database")]
+    #[error("not a Dexora database")]
     NotDexDb,
     #[error("the selected file belongs to another database format")]
     DifferentDatabase,
