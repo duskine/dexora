@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import appIcon from "../assets/dexdec-app-icon.png";
+import appIcon from "../assets/dexora-app-icon.png";
 import { SHORTCUT_GROUPS, type ShortcutEntry } from "../domain/shortcuts";
 import {
   LOCALES,
