@@ -10,13 +10,13 @@ const PRODUCT_MANIFESTS = [
   "dexdec/Cargo.toml",
   "dexdec-workbench/Cargo.toml",
   "dexdec-mcp/Cargo.toml",
-  "dexdec-gui/src-tauri/Cargo.toml",
+  "dexora-gui/src-tauri/Cargo.toml",
 ];
-const PRODUCT_PACKAGES = ["dexdec", "dexdec-workbench", "dexdec-mcp", "dexdec-app"];
+const PRODUCT_PACKAGES = ["dexdec", "dexdec-workbench", "dexdec-mcp", "dexora-app"];
 const INTERNAL_MANIFESTS = [
   "dexdec-workbench/Cargo.toml",
   "dexdec-mcp/Cargo.toml",
-  "dexdec-gui/src-tauri/Cargo.toml",
+  "dexora-gui/src-tauri/Cargo.toml",
 ];
 const PRODUCT_LICENSE = "Apache-2.0";
 const PRODUCT_README = "README.md";
@@ -38,7 +38,7 @@ export class SemanticVersion {
     }
     const version = new SemanticVersion(...matched.slice(1).map(Number));
     if (version.compare(FIRST_RELEASE) < 0) {
-      throw new Error(`DexDec versions start at ${FIRST_RELEASE}; received ${version}`);
+      throw new Error(`Dexora versions start at ${FIRST_RELEASE}; received ${version}`);
     }
     return version;
   }
@@ -244,12 +244,12 @@ export class VersionSynchronizer {
     for (const package_ of PRODUCT_PACKAGES) cargoLock.setPackageVersion(package_, version);
     writeFileSync(cargoLockPath, cargoLock.toString());
 
-    const packagePath = this.path("dexdec-gui/package.json");
+    const packagePath = this.path("dexora-gui/package.json");
     const packageDocument = readJson(packagePath);
     packageDocument.version = version;
     writeJson(packagePath, packageDocument);
 
-    const lockPath = this.path("dexdec-gui/package-lock.json");
+    const lockPath = this.path("dexora-gui/package-lock.json");
     const lock = readJson(lockPath);
     lock.version = version;
     if (lock.packages?.[""]) lock.packages[""].version = version;
@@ -278,9 +278,9 @@ export class VersionSynchronizer {
       PRODUCT_README,
     );
 
-    const packageDocument = readJson(this.path("dexdec-gui/package.json"));
-    const lock = readJson(this.path("dexdec-gui/package-lock.json"));
-    const tauri = readJson(this.path("dexdec-gui/src-tauri/tauri.conf.json"));
+    const packageDocument = readJson(this.path("dexora-gui/package.json"));
+    const lock = readJson(this.path("dexora-gui/package-lock.json"));
+    const tauri = readJson(this.path("dexora-gui/src-tauri/tauri.conf.json"));
     compare(errors, "npm package", packageDocument.version, cargoVersion);
     compare(errors, "npm lockfile", lock.version, cargoVersion);
     compare(errors, "npm root lock package", lock.packages?.[""]?.version, cargoVersion);
@@ -349,11 +349,11 @@ function assertProductVersion(version) {
   const release = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
   const development = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-dev\.\d+\+g[0-9a-f]+(?:\.dirty)?$/;
   if (!release.test(version) && !development.test(version)) {
-    throw new Error(`invalid DexDec product version: ${version ?? "missing"}`);
+    throw new Error(`invalid Dexora product version: ${version ?? "missing"}`);
   }
   const core = version.split("-")[0];
   if (SemanticVersion.release(core).compare(FIRST_RELEASE) < 0) {
-    throw new Error(`DexDec versions start at ${FIRST_RELEASE}`);
+    throw new Error(`Dexora versions start at ${FIRST_RELEASE}`);
   }
 }
 

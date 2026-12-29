@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: dexdec-gui/package-lock.json
+          cache-dependency-path: dexora-gui/package-lock.json
 
       - name: Set up Rust
         run: |
@@ -55,7 +55,7 @@ jobs:
         run: cargo check -p dexdec -p dexdec-workbench -p dexdec-mcp
 
       - name: Build desktop frontend
-        working-directory: dexdec-gui
+        working-directory: dexora-gui
         run: |
           npm ci
           npm run build

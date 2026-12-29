@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dexdec-wordmark-dark.png">
-    <img src="assets/brand/dexdec-wordmark.png" alt="DexDec" width="190">
+    <img src="assets/brand/dexdec-wordmark.png" alt="Dexora" width="190">
   </picture>
 </p>
 
@@ -21,16 +21,16 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/dexdec-workbench.png" alt="DexDec desktop workbench showing an APK project, decompiled Java source, and symbol outline" width="1200" />
+  <img src="assets/readme/dexdec-workbench.png" alt="Dexora desktop workbench showing an APK project, decompiled Java source, and symbol outline" width="1200" />
 </p>
 
-DexDec is a native reverse-engineering workbench for large, complex, and heavily
+Dexora is a native reverse-engineering workbench for large, complex, and heavily
 obfuscated Android applications. It opens projects quickly, produces
 higher-fidelity source than previous-generation Java decompilers, and keeps
 making progress on APKs that cause older tools to stop.
 
 Use it directly as a focused desktop application, or connect an AI agent through
-MCP. The agent can understand what is open in DexDec, inspect only the code it
+MCP. The agent can understand what is open in Dexora, inspect only the code it
 needs, follow exact references, read packaged resources, and reveal its findings
 back in the desktop UI.
 
@@ -42,7 +42,7 @@ back in the desktop UI.
 
 ### Fast on large APKs
 
-Start exploring large multi-DEX applications immediately. DexDec generates
+Start exploring large multi-DEX applications immediately. Dexora generates
 source only when it is needed, keeping project opening, search, and navigation
 responsive.
 
@@ -62,7 +62,7 @@ and misleading types than traditional Java decompilers.
 
 ### Built to keep going
 
-One difficult class should not make an entire application unusable. DexDec
+One difficult class should not make an entire application unusable. Dexora
 isolates troublesome code and continues recovering the rest of the project
 instead of turning one failure into an all-or-nothing result.
 
@@ -136,7 +136,7 @@ position.
 
 ## MCP
 
-DexDec exposes the current project and editor context through MCP. Compatible
+Dexora exposes the current project and editor context through MCP. Compatible
 agents can search symbols and resources, decompile code on demand, follow
 references, and navigate results in the desktop app.
 
@@ -157,7 +157,7 @@ Requirements:
 Run the development application:
 
 ```sh
-cd dexdec-gui
+cd dexora-gui
 npm ci
 npm run desktop
 ```
@@ -165,7 +165,7 @@ npm run desktop
 Build a production macOS disk image:
 
 ```sh
-cd dexdec-gui
+cd dexora-gui
 npm ci
 npm run tauri -- build --bundles dmg
 ```
@@ -217,4 +217,6 @@ dexdec = { path = "../dexdec", default-features = false }
 
 ## License
 
-DexDec is available under the [Apache License 2.0](LICENSE).
+Dexora is available under the [Apache License 2.0](LICENSE).
+
+> Dexora is an Android GUI port of [asLody/dexdec](https://github.com/asLody/dexdec).

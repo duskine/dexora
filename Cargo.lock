@@ -812,7 +812,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "dexdec-app"
+name = "dexora-app"
 version = "1.0.2"
 dependencies = [
  "dexdec-mcp",

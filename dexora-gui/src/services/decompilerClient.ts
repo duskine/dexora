@@ -63,11 +63,11 @@ export interface DecompilerClient {
 export class TauriDecompilerClient implements DecompilerClient {
   async chooseArchive(): Promise<string | null> {
     const selected = await open({
-      title: "Open APK, DEX, or DexDec Database",
+      title: "Open APK, DEX, or Dexora Database",
       multiple: false,
       directory: false,
       filters: [
-        { name: "DexDec database", extensions: ["dexdb"] },
+        { name: "Dexora database", extensions: ["dexdb"] },
         { name: "Android bytecode", extensions: ["apk", "dex"] },
         { name: "All files", extensions: ["*"] },
       ],

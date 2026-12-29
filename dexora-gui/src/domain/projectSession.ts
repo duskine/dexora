@@ -98,7 +98,7 @@ class CommandHistory {
 }
 
 /**
- * In-memory DexDec project state. Mutations are commands; the dexdb save point
+ * In-memory Dexora project state. Mutations are commands; the dexdb save point
  * is an immutable snapshot and no edit writes to disk implicitly.
  */
 export class ProjectSession {

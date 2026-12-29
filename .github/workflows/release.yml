@@ -61,7 +61,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: dexdec-gui/package-lock.json
+          cache-dependency-path: dexora-gui/package-lock.json
 
       - name: Set up Rust
         run: |
@@ -101,11 +101,11 @@ jobs:
           node scripts/version.mjs check
 
       - name: Install frontend dependencies
-        working-directory: dexdec-gui
+        working-directory: dexora-gui
         run: npm ci
 
       - name: Build desktop application
-        working-directory: dexdec-gui
+        working-directory: dexora-gui
         run: npm run tauri -- build --bundles "${{ matrix.bundles }}"
 
       - name: Build command-line tools

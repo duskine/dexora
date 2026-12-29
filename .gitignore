@@ -9,7 +9,7 @@
 # Web frontend
 **/node_modules/
 **/dist/
-/dexdec-gui/src-tauri/gen/
+/dexora-gui/src-tauri/gen/
 
 # Python
 __pycache__/

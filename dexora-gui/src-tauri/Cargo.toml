@@ -1,20 +1,20 @@
 [package]
-name = "dexdec-app"
+name = "dexora-app"
 version.workspace = true
-description = "Interactive desktop frontend for DexDec"
+description = "Android and desktop frontend for Dexora"
 edition.workspace = true
 license.workspace = true
 readme.workspace = true
 publish = false
 autobins = false
-default-run = "DexDec"
+default-run = "Dexora"
 
 [[bin]]
-name = "DexDec"
+name = "Dexora"
 path = "src/main.rs"
 
 [lib]
-name = "dexdec_app_lib"
+name = "dexora_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

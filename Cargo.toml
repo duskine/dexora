@@ -1,5 +1,5 @@
 [workspace]
-members = ["dexdec", "dexdec-workbench", "dexdec-mcp", "dexdec-gui/src-tauri"]
+members = ["dexdec", "dexdec-workbench", "dexdec-mcp", "dexora-gui/src-tauri"]
 resolver = "2"
 
 [workspace.package]

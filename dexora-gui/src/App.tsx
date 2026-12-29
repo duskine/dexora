@@ -310,8 +310,8 @@ export default function App() {
   );
   useEffect(() => {
     document.title = activeDocument
-      ? `${projectDirty ? "● " : ""}${activeDocument.outline.qualifiedName.split(".").at(-1)} — DexDec`
-      : `${projectDirty ? "● " : ""}DexDec`;
+      ? `${projectDirty ? "● " : ""}${activeDocument.outline.qualifiedName.split(".").at(-1)} — Dexora`
+      : `${projectDirty ? "● " : ""}Dexora`;
   }, [activeDocument, projectDirty]);
 
   return (

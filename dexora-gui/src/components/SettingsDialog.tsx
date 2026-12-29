@@ -970,7 +970,7 @@ function AboutPanel() {
       <div className="settings-about-mark" aria-hidden="true">
         <img src={appIcon} alt="" />
       </div>
-      <h4>DexDec</h4>
+      <h4>Dexora</h4>
       <p className="settings-about-tagline">{t("settings.about.tagline")}</p>
       {version ? (
         <span className="settings-about-version">

@@ -33,7 +33,7 @@ export class TauriProjectClient implements ProjectClient {
     return chooseSavePath({
       title: t("project.saveDialogTitle"),
       defaultPath: suggestedPath,
-      filters: [{ name: "DexDec database", extensions: ["dexdb"] }],
+      filters: [{ name: "Dexora database", extensions: ["dexdb"] }],
     });
   }
 

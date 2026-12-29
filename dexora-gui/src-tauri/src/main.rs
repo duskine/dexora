@@ -6,5 +6,5 @@ fn main() {
         }
         return;
     }
-    dexdec_app_lib::run();
+    dexora_app_lib::run();
 }
